@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kripto Piyasa Göstergeleri Rehberi</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .indicator-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .indicator-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .indicator-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .indicator-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.5em;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .indicator-title {
+            flex: 1;
+        }
+        
+        .indicator-title h2 {
+            color: #2d3748;
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .indicator-title .subtitle {
+            color: #718096;
+            font-size: 0.9em;
+        }
+        
+        .indicator-content {
+            color: #4a5568;
+            line-height: 1.8;
+        }
+        
+        .key-points {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .key-points h3 {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .key-points h3::before {
+            content: "💡";
+            margin-right: 10px;
+        }
+        
+        .key-points ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .key-points li {
+            padding: 10px;
+            margin-bottom: 10px;
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        
+        .key-points li:hover {
+            background: #edf2f7;
+        }
+        
+        .key-points li::before {
+            content: "→";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .signal-box {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .signal {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .signal.bullish {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+        
+        .signal.bearish {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+        }
+        
+        .footer {
+            background: #2d3748;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .footer h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .footer p {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .indicator-card {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Kripto Piyasa Göstergeleri</h1>
+            <p>Piyasa Dominansı ve Kapitalizasyon Rehberi</p>
+        </div>
+        
+        <div class="content">
+            <!-- USDT -->
+            <div class="indicator-card">
+                <div class="indicator-header">
+                    <div class="indicator-icon">₮</div>
+                    <div class="indicator-title">
+                        <h2>USDT (Tether)</h2>
+                        <div class="subtitle">Stablecoin Piyasa Değeri</div>
+                    </div>
+                </div>
+                <div class="indicator-content">
+                    <p>USDT, dolar karşılığı 1:1 oranında sabitlenmiş en büyük stablecoin'dir. Toplam piyasa değeri, kripto piyasasındaki likiditeyi ve yatırımcı güvenini gösterir.</p>
+                    
+                    <div class="key-points">
+                        <h3>Önemli Sinyaller</h3>
+                        <ul>
+                            <li><strong>Piyasa Değeri Artışı:</strong> Yeni para girişi, boğa piyasası öncesi sinyal, yatırımcılar alım için hazırlanıyor</li>
+                            <li><strong>Piyasa Değeri Düşüşü:</strong> Para çıkışı, risk azaltma, ayı piyasası endişesi</li>
+                            <li><strong>Ani Artışlar:</strong> Büyük kurumsal girişler veya piyasa manipülasyonu olasılığı</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="signal-box">
+                        <div class="signal bullish">🐂 Boğa Sinyali: USDT arzı artıyor</div>
+                        <div class="signal bearish">🐻 Ayı Sinyali: USDT arzı azalıyor</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- USDT.D -->
+            <div class="indicator-card">
+                <div class="indicator-header">
+                    <div class="indicator-icon">%</div>
+                    <div class="indicator-title">
+                        <h2>USDT.D (USDT Dominance)</h2>
+                        <div class="subtitle">USDT Piyasa Hakimiyeti</div>
+                    </div>
+                </div>
+                <div class="indicator-content">
+                    <p>USDT'nin toplam kripto piyasasındaki yüzdelik payını gösterir. Bu oran, yatırımcıların risk iştahı ve piyasa duyarlılığı hakkında kritik bilgiler verir.</p>
+                    
+                    <div class="key-points">
+                        <h3>Piyasa Yorumu</h3>
+                        <ul>
+                            <li><strong>Dominans Artışı (↑):</strong> Yatırımcılar kripto satıp USDT'ye geçiyor - Korku ve belirsizlik hakim</li>
+                            <li><strong>Dominans Düşüşü (↓):</strong> USDT'den kriptolara geçiş - Risk iştahı artıyor, alım zamanı</li>
+                            <li><strong>%5-7 Arası:</strong> Normal piyasa koşulları</li>
+                            <li><strong>%8 Üzeri:</strong> Aşırı korku, dip fırsatları</li>
+                            <li><strong>%4 Altı:</strong> Aşırı açgözlülük, tepe sinyali</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- OTHERS -->
+            <div class="indicator-card">
+                <div class="indicator-header">
+                    <div class="indicator-icon">🪙</div>
+                    <div class="indicator-title">
+                        <h2>OTHERS</h2>
+                        <div class="subtitle">Altcoin Dominansı (BTC+ETH Hariç)</div>
+                    </div>
+                </div>
+                <div class="indicator-content">
+                    <p>Bitcoin ve Ethereum dışındaki tüm kripto paraların toplam piyasa hakimiyetini gösterir. Altcoin sezonunun en önemli göstergesidir.</p>
+                    
+                    <div class="key-points">
+                        <h3>Altcoin Sezonu Sinyalleri</h3>
+                        <ul>
+                            <li><strong>Trend Yukarı Kırılması:</strong> Altcoin sezonu başlangıcı, küçük coinlerde patlama</li>
+                            <li><strong>%30-40 Arası:</strong> Sağlıklı altcoin aktivitesi</li>
+                            <li><strong>%50 Üzeri:</strong> Altcoin çılgınlığı, aşırı alım bölgesi</li>
+                            <li><strong>%20 Altı:</strong> Bitcoin hakimiyeti, altcoinler kan kaybediyor</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="signal-box">
+                        <div class="signal bullish">🚀 Altseason: OTHERS dominans artıyor</div>
+                        <div class="signal bearish">📉 BTC Sezonu: OTHERS düşüyor</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TOTAL -->
+            <div class="indicator-card">
+                <div class="indicator-header">
+                    <div class="indicator-icon">💰</div>
+                    <div class="indicator-title">
+                        <h2>TOTAL</h2>
+                        <div class="subtitle">Toplam Kripto Piyasa Değeri</div>
+                    </div>
+                </div>
+                <div class="indicator-content">
+                    <p>Tüm kripto paraların toplam piyasa değerini gösterir. Genel piyasa trendinin ve büyüklüğünün ana göstergesidir.</p>
+                    
+                    <div class="key-points">
+                        <h3>Kritik Seviyeler ve Anlamları</h3>
+                        <ul>
+                            <li><strong>Destek/Direnç Kırılımları:</strong> Major trend değişimleri</li>
+                            <li><strong>1T$ Altı:</strong> Ayı piyasası bölgesi</li>
+                            <li><strong>2-3T$ Arası:</strong> Boğa piyasası gelişimi</li>
+                            <li><strong>3T$ Üzeri:</strong> Süper döngü, kurumsal FOMO</li>
+                            <li><strong>Yeni ATH:</strong> Euphoria fazı, dikkatli olun</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TOTAL2 -->
+            <div class="indicator-card">
+                <div class="indicator-header">
+                    <div class="indicator-icon">Ξ</div>
+                    <div class="indicator-title">
+                        <h2>TOTAL2</h2>
+                        <div class="subtitle">Bitcoin Hariç Toplam Piyasa Değeri</div>
+                    </div>
+                </div>
+                <div class="indicator-content">
+                    <p>Bitcoin hariç tüm kripto paraların toplam değerini gösterir. Altcoin piyasasının genel sağlığını ve Bitcoin'den bağımsız hareketi analiz etmek için kullanılır.</p>
+                    
+                    <div class="key-points">
+                        <h3>Piyasa Dinamikleri</h3>
+                        <ul>
+                            <li><strong>TOTAL2/BTC Oranı Artışı:</strong> Altcoinler Bitcoin'den daha iyi performans gösteriyor</li>
+                            <li><strong>Divergence:</strong> TOTAL düşerken TOTAL2 yükseliyorsa, para BTC'den altcoinlere kayıyor</li>
+                            <li><strong>Yeni Zirve:</strong> Altcoin sezonu onayı</li>
+                            <li><strong>Keskin Düşüşler:</strong> Altcoin kapitülasyonu, dip alım fırsatı</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TOTAL3 -->
+            <div class="indicator-card">
+                <div class="indicator-header">
+                    <div class="indicator-icon">⚡</div>
+                    <div class="indicator-title">
+                        <h2>TOTAL3</h2>
+                        <div class="subtitle">BTC + ETH Hariç Piyasa Değeri</div>
+                    </div>
+                </div>
+                <div class="indicator-content">
+                    <p>Bitcoin ve Ethereum hariç tüm kripto paraların değerini gösterir. Küçük ve orta ölçekli altcoinlerin performansını en net şekilde yansıtan göstergedir.</p>
+                    
+                    <div class="key-points">
+                        <h3>Yatırım Stratejisi İpuçları</h3>
+                        <ul>
+                            <li><strong>Güçlü Yükseliş Trendi:</strong> Small-cap altcoin rallisi, yüksek risk/yüksek ödül</li>
+                            <li><strong>TOTAL3 > TOTAL2 Performansı:</strong> Para küçük coinlere akıyor, spekülatif baloncuk riski</li>
+                            <li><strong>Consolidasyon:</strong> Altcoin birikimi, sonraki hareket için hazırlık</li>
+                            <li><strong>Sert Düşüşler:</strong> Likidite krizi, sadece majör coinlerde kalın</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="signal-box">
+                        <div class="signal bullish">💎 Gem Sezonu: Small-cap patlaması</div>
+                        <div class="signal bearish">🔻 Risk-off: Majörlere kaçış</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <h3>📌 Hızlı Hatırlatma</h3>
+            <p>
+                <strong>Altcoin Sezonu Formülü:</strong> OTHERS ↑ + TOTAL2 ↑ + USDT.D ↓ = 🚀<br>
+                <strong>Ayı Piyasası Sinyali:</strong> USDT.D ↑ + TOTAL ↓ + TOTAL3 çöküşü = 🐻<br>
+                <strong>En İyi Strateji:</strong> Birden fazla göstergeyi birlikte değerlendirin, tek bir metriğe güvenmeyin!
+            </p>
+        </div>
+    </div>
+</body>
+</html>
